@@ -10,19 +10,23 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #0d0d0d;
-    --bg2: #161616;
-    --bg3: #1e1e1e;
-    --border: rgba(255,255,255,0.08);
-    --border2: rgba(255,255,255,0.14);
-    --text: #f0f0f0;
-    --text2: #999;
-    --text3: #555;
-    --green: #4ade80;
-    --red: #f87171;
-    --accent: #e2c97e;
-    --radius: 10px;
-    --radius-sm: 6px;
+    --bg:      #fafaf7;
+    --bg2:     #ffffff;
+    --border:  rgba(0,0,0,0.10);
+    --border2: rgba(0,0,0,0.18);
+    --text:    #111;
+    --text2:   #555;
+    --text3:   #aaa;
+    --green:   #16a34a;
+    --green-bg:#dcfce7;
+    --red:     #dc2626;
+    --red-bg:  #fee2e2;
+    --blue:    #2563eb;
+    --purple:  #7c3aed;
+    --orange:  #ea580c;
+    --teal:    #0d9488;
+    --radius:  12px;
+    --radius-sm: 7px;
   }
 
   body {
@@ -36,42 +40,71 @@
     padding: 2rem 1rem 3rem;
   }
 
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2.5rem;
+  }
+  .header-dot { width: 10px; height: 10px; border-radius: 50%; }
   h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 400;
-    color: var(--text3);
-    letter-spacing: 0.05em;
-    margin-bottom: 2.5rem;
-    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.02em;
   }
 
   .container { width: 100%; max-width: 680px; }
 
-  /* Date display */
-  .date-section { text-align: center; margin-bottom: 1.5rem; }
+  .date-card {
+    background: var(--blue);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .date-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .date-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
   .date-label {
     font-size: 10px;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--text3);
+    color: rgba(255,255,255,0.6);
     margin-bottom: 0.6rem;
   }
   .date-display {
     font-family: 'Playfair Display', serif;
-    font-size: 2.4rem;
+    font-size: 2.2rem;
     font-weight: 700;
-    color: var(--text);
+    color: #fff;
     line-height: 1.15;
+    position: relative;
+    z-index: 1;
   }
   .date-display .year {
     font-weight: 400;
-    font-size: 1.9rem;
-    color: var(--text2);
+    font-size: 1.75rem;
+    color: rgba(255,255,255,0.75);
   }
 
-  /* Timer */
-  .timer-section { text-align: center; margin: 0.5rem 0 1.25rem; }
+  .timer-section { text-align: center; margin: 1rem 0 1.1rem; }
   .timer {
     font-size: 5.5rem;
     font-weight: 300;
@@ -82,9 +115,9 @@
     font-variant-numeric: tabular-nums;
     user-select: none;
   }
-  .timer.ready  { color: var(--green); }
+  .timer.ready   { color: var(--teal); }
   .timer.running { color: var(--text); }
-  .timer.done   { color: var(--text2); }
+  .timer.done    { color: var(--text2); }
 
   .timer-hint {
     font-size: 11px;
@@ -94,91 +127,81 @@
     letter-spacing: 0.04em;
   }
 
-  /* Input row */
-  .input-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 0.75rem;
-  }
+  .input-row { display: flex; gap: 8px; margin-bottom: 0.75rem; }
   .input-row input {
     flex: 1;
     background: var(--bg2);
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     border-radius: var(--radius-sm);
     color: var(--text);
     font-family: 'IBM Plex Mono', monospace;
     font-size: 15px;
-    padding: 0.55rem 0.85rem;
+    padding: 0.6rem 0.9rem;
     outline: none;
-    transition: border-color 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .input-row input:focus { border-color: var(--border2); }
+  .input-row input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  }
   .input-row input:disabled { opacity: 0.4; }
 
   .btn {
-    background: var(--bg2);
-    border: 1px solid var(--border);
+    background: var(--text);
+    border: none;
     border-radius: var(--radius-sm);
-    color: var(--text2);
+    color: var(--bg);
     font-family: 'IBM Plex Mono', monospace;
     font-size: 13px;
-    padding: 0.55rem 1rem;
+    font-weight: 500;
+    padding: 0.6rem 1.1rem;
     cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
+    transition: opacity 0.15s, transform 0.1s;
     white-space: nowrap;
   }
-  .btn:hover { border-color: var(--border2); color: var(--text); }
-  .btn.danger:hover { color: var(--red); border-color: var(--red); }
-  .btn-full { width: 100%; margin-top: 0.6rem; }
+  .btn:hover  { opacity: 0.82; }
+  .btn:active { transform: scale(0.97); }
+  .btn.danger { background: var(--red); color: #fff; }
+  .btn-full   { width: 100%; margin-top: 0.6rem; }
 
-  /* Day chips */
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 1rem;
-  }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 0.9rem; }
   .chip {
     font-size: 11px;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 20px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text3);
+    border: 1.5px solid var(--border);
+    background: var(--bg2);
+    color: var(--text2);
     cursor: pointer;
     font-family: 'IBM Plex Mono', monospace;
-    transition: color 0.12s, border-color 0.12s;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
   }
-  .chip:hover { color: var(--text2); border-color: var(--border2); }
+  .chip:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-  /* Feedback */
   .feedback {
     text-align: center;
     font-size: 13px;
-    min-height: 20px;
-    margin-bottom: 1.25rem;
-    transition: opacity 0.2s;
+    min-height: 22px;
+    margin-bottom: 1.1rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
   }
-  .feedback.correct { color: var(--green); }
-  .feedback.wrong   { color: var(--red); }
+  .feedback.correct { background: var(--green-bg); color: var(--green); }
+  .feedback.wrong   { background: var(--red-bg);   color: var(--red);   }
 
-  /* Bottom grid */
-  .bottom {
-    display: grid;
-    grid-template-columns: 1fr 1.7fr;
-    gap: 12px;
-  }
+  .bottom { display: grid; grid-template-columns: 1fr 1.7fr; gap: 12px; }
 
   @media (max-width: 480px) {
     .bottom { grid-template-columns: 1fr; }
-    .timer { font-size: 4rem; }
-    .date-display { font-size: 1.8rem; }
-    .date-display .year { font-size: 1.4rem; }
+    .timer  { font-size: 4rem; }
+    .date-display { font-size: 1.75rem; }
+    .date-display .year { font-size: 1.35rem; }
   }
 
   .panel {
     background: var(--bg2);
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     border-radius: var(--radius);
     padding: 1rem 1.125rem;
   }
@@ -190,7 +213,6 @@
     margin-bottom: 0.85rem;
   }
 
-  /* Stats */
   .stat-row {
     display: flex;
     justify-content: space-between;
@@ -200,9 +222,13 @@
   }
   .stat-name { color: var(--text3); }
   .stat-val  { font-weight: 500; color: var(--text); }
-  .stat-val.dnf { color: var(--red); }
+  .stat-val.dnf { color: var(--red) !important; }
 
-  /* Solve list */
+  #st-best  { color: var(--orange); }
+  #st-ao5   { color: var(--purple); }
+  #st-ao12  { color: var(--teal);   }
+  #st-mean  { color: var(--blue);   }
+
   .solves-list {
     max-height: 190px;
     overflow-y: auto;
@@ -241,11 +267,16 @@
 </head>
 <body>
 
-<h1>calendar timer</h1>
+<div class="header">
+  <div class="header-dot" style="background:#2563eb"></div>
+  <div class="header-dot" style="background:#7c3aed"></div>
+  <div class="header-dot" style="background:#ea580c"></div>
+  <h1>calendar timer</h1>
+</div>
 
 <div class="container">
 
-  <div class="date-section">
+  <div class="date-card">
     <div class="date-label">what day of the week was</div>
     <div class="date-display" id="date-display">—</div>
   </div>
@@ -286,7 +317,6 @@
 const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-/* ── date helpers ── */
 function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
 function dim(m, y) { return [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; }
 
@@ -318,22 +348,20 @@ function fmtTime(ms) {
   return min + ':' + sec;
 }
 
-/* ── state ── */
 let solves = [], cur = null;
 let timerStart = null, timerVal = 0, raf = null;
-let state = 'idle'; // idle | ready | running | done
+let state = 'idle';
 let spaceHeld = false;
 
-/* ── timer ── */
 function setState(s) {
   state = s;
-  const el = document.getElementById('timer');
+  const el   = document.getElementById('timer');
   const hint = document.getElementById('timer-hint');
   el.className = 'timer ' + s;
   if (s === 'idle')    hint.textContent = 'hold space to ready · release to start';
   if (s === 'ready')   hint.textContent = 'release space to start';
   if (s === 'running') hint.textContent = 'type your answer and press Enter or Submit';
-  if (s === 'done')    hint.textContent = 'hold space for next question';
+  if (s === 'done')    hint.textContent = '';
 }
 
 function startTimer() {
@@ -354,7 +382,6 @@ function stopTimer() {
   document.getElementById('timer').textContent = fmtTime(timerVal);
 }
 
-/* ── questions ── */
 function newQuestion() {
   cur = rndDate();
   document.getElementById('date-display').innerHTML =
@@ -381,29 +408,28 @@ function submitAnswer() {
 
   const solve = { ms: timerVal, correct, guess: match || raw, dnf: isDNF, id: Date.now() };
   solves.unshift(solve);
-
   document.getElementById('ans-input').disabled = true;
 
   const fb = document.getElementById('feedback');
   if (!isDNF) {
     fb.textContent = 'Correct! ' + MONTHS[cur.m-1] + ' ' + ord(cur.d) + ', ' + cur.y + ' was a ' + correct + '.';
     fb.className = 'feedback correct';
-    setState('done');
   } else {
-    fb.textContent = 'DNF — correct answer: ' + correct + (match ? ' (you said ' + match + ')' : ' (unrecognized)');
+    fb.textContent = 'DNF — the answer was ' + correct + (match ? ' (you said ' + match + ')' : ' (unrecognized)');
     fb.className = 'feedback wrong';
-    setTimeout(() => newQuestion(), 1800);
   }
 
+  setState('done');
   renderSolves();
   updateStats();
+
+  // auto-advance for both correct and wrong
+  setTimeout(() => newQuestion(), isDNF ? 1800 : 1200);
 }
 
-/* ── averages ── */
 function aoN(n) {
   if (solves.length < n) return null;
-  const slice = solves.slice(0, n);
-  const times = slice.map(s => s.dnf ? Infinity : s.ms).sort((a, b) => a - b);
+  const times = solves.slice(0, n).map(s => s.dnf ? Infinity : s.ms).sort((a, b) => a - b);
   const trimmed = times.slice(1, n - 1);
   if (trimmed.some(t => t === Infinity)) return 'DNF';
   return fmtTime(trimmed.reduce((a, b) => a + b, 0) / trimmed.length);
@@ -432,10 +458,10 @@ function updateStats() {
 function setStatEl(id, val, isDNF) {
   const el = document.getElementById(id);
   el.textContent = val;
-  el.className = 'stat-val' + (isDNF ? ' dnf' : '');
+  if (isDNF) el.classList.add('dnf');
+  else el.classList.remove('dnf');
 }
 
-/* ── render solves ── */
 function renderSolves() {
   const list = document.getElementById('solves-list');
   list.innerHTML = '';
@@ -468,7 +494,6 @@ function clearAll() {
   updateStats();
 }
 
-/* ── day chips ── */
 const chipsEl = document.getElementById('chips');
 DAYS.forEach(d => {
   const c = document.createElement('div');
@@ -481,13 +506,12 @@ DAYS.forEach(d => {
   chipsEl.appendChild(c);
 });
 
-/* ── spacebar timer ── */
 document.addEventListener('keydown', e => {
   if (document.getElementById('ans-input') === document.activeElement) return;
   if (e.code === 'Space' && !spaceHeld) {
     e.preventDefault();
     spaceHeld = true;
-    if (state === 'idle' || state === 'done') setState('ready');
+    if (state === 'idle') setState('ready');
   }
 });
 
@@ -498,8 +522,6 @@ document.addEventListener('keyup', e => {
       setState('running');
       startTimer();
       document.getElementById('ans-input').focus();
-    } else if (state === 'done') {
-      newQuestion();
     }
   }
 });
@@ -508,7 +530,6 @@ document.getElementById('ans-input').addEventListener('keydown', e => {
   if (e.key === 'Enter') submitAnswer();
 });
 
-/* ── init ── */
 newQuestion();
 </script>
 </body>
