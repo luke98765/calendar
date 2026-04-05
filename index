@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calendar Timer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --bg2: #161616;
+    --bg3: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f0f0;
+    --text2: #999;
+    --text3: #555;
+    --green: #4ade80;
+    --red: #f87171;
+    --accent: #e2c97e;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 3rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .container { width: 100%; max-width: 680px; }
+
+  /* Date display */
+  .date-section { text-align: center; margin-bottom: 1.5rem; }
+  .date-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.6rem;
+  }
+  .date-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .date-display .year {
+    font-weight: 400;
+    font-size: 1.9rem;
+    color: var(--text2);
+  }
+
+  /* Timer */
+  .timer-section { text-align: center; margin: 0.5rem 0 1.25rem; }
+  .timer {
+    font-size: 5.5rem;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    transition: color 0.12s;
+    color: var(--text3);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+  .timer.ready  { color: var(--green); }
+  .timer.running { color: var(--text); }
+  .timer.done   { color: var(--text2); }
+
+  .timer-hint {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 0.5rem;
+    min-height: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Input row */
+  .input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 0.75rem;
+  }
+  .input-row input {
+    flex: 1;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    padding: 0.55rem 0.85rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .input-row input:focus { border-color: var(--border2); }
+  .input-row input:disabled { opacity: 0.4; }
+
+  .btn {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    padding: 0.55rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--border2); color: var(--text); }
+  .btn.danger:hover { color: var(--red); border-color: var(--red); }
+  .btn-full { width: 100%; margin-top: 0.6rem; }
+
+  /* Day chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 1rem;
+  }
+  .chip {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text3);
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .chip:hover { color: var(--text2); border-color: var(--border2); }
+
+  /* Feedback */
+  .feedback {
+    text-align: center;
+    font-size: 13px;
+    min-height: 20px;
+    margin-bottom: 1.25rem;
+    transition: opacity 0.2s;
+  }
+  .feedback.correct { color: var(--green); }
+  .feedback.wrong   { color: var(--red); }
+
+  /* Bottom grid */
+  .bottom {
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) {
+    .bottom { grid-template-columns: 1fr; }
+    .timer { font-size: 4rem; }
+    .date-display { font-size: 1.8rem; }
+    .date-display .year { font-size: 1.4rem; }
+  }
+
+  .panel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.125rem;
+  }
+  .panel-title {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.85rem;
+  }
+
+  /* Stats */
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.55rem;
+    font-size: 13px;
+  }
+  .stat-name { color: var(--text3); }
+  .stat-val  { font-weight: 500; color: var(--text); }
+  .stat-val.dnf { color: var(--red); }
+
+  /* Solve list */
+  .solves-list {
+    max-height: 190px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .solve-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .solve-row:last-child { border-bottom: none; }
+  .s-idx  { color: var(--text3); min-width: 20px; font-size: 10px; }
+  .s-time { font-weight: 500; min-width: 64px; color: var(--text); }
+  .s-time.dnf { color: var(--red); }
+  .s-day  { color: var(--text2); flex: 1; }
+  .s-mark { font-size: 11px; min-width: 12px; }
+  .s-mark.ok  { color: var(--green); }
+  .s-mark.bad { color: var(--red); }
+  .s-del {
+    background: none;
+    border: none;
+    color: var(--text3);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    padding: 0 2px;
+    flex-shrink: 0;
+    transition: color 0.12s;
+  }
+  .s-del:hover { color: var(--red); }
+</style>
+</head>
+<body>
+
+<h1>calendar timer</h1>
+
+<div class="container">
+
+  <div class="date-section">
+    <div class="date-label">what day of the week was</div>
+    <div class="date-display" id="date-display">—</div>
+  </div>
+
+  <div class="timer-section">
+    <div class="timer" id="timer">0.00</div>
+    <div class="timer-hint" id="timer-hint">hold space to ready · release to start</div>
+  </div>
+
+  <div class="input-row">
+    <input type="text" id="ans-input" placeholder="day of week…" autocomplete="off" spellcheck="false" />
+    <button class="btn" onclick="submitAnswer()">Submit</button>
+  </div>
+
+  <div class="chips" id="chips"></div>
+  <div class="feedback" id="feedback"></div>
+
+  <div class="bottom">
+    <div class="panel">
+      <div class="panel-title">averages</div>
+      <div class="stat-row"><span class="stat-name">best</span>  <span class="stat-val" id="st-best">—</span></div>
+      <div class="stat-row"><span class="stat-name">ao5</span>   <span class="stat-val" id="st-ao5">—</span></div>
+      <div class="stat-row"><span class="stat-name">ao12</span>  <span class="stat-val" id="st-ao12">—</span></div>
+      <div class="stat-row"><span class="stat-name">mean</span>  <span class="stat-val" id="st-mean">—</span></div>
+      <div class="stat-row"><span class="stat-name">solves</span><span class="stat-val" id="st-count">0</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">session</div>
+      <div class="solves-list" id="solves-list"></div>
+      <button class="btn btn-full danger" onclick="clearAll()">Clear all</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+/* ── date helpers ── */
+function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+function dim(m, y) { return [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; }
+
+function rndDate() {
+  const y = Math.floor(Math.random() * 701) + 1700;
+  const m = Math.floor(Math.random() * 12) + 1;
+  const d = Math.floor(Math.random() * dim(m, y)) + 1;
+  return { y, m, d };
+}
+
+function zeller(y, m, d) {
+  let mo = m, yr = y;
+  if (mo < 3) { mo += 12; yr--; }
+  const k = yr % 100, j = Math.floor(yr / 100);
+  const h = ((d + Math.floor(13 * (mo + 1) / 5) + k + Math.floor(k / 4) + Math.floor(j / 4) - 2 * j) % 7 + 7) % 7;
+  return DAYS[[6, 0, 1, 2, 3, 4, 5][h]];
+}
+
+function ord(n) {
+  if (n >= 11 && n <= 13) return n + 'th';
+  return n + (['th','st','nd','rd'][n % 10] || 'th');
+}
+
+function fmtTime(ms) {
+  const t = ms / 1000;
+  if (ms < 60000) return t.toFixed(2);
+  const min = Math.floor(t / 60);
+  const sec = (t % 60).toFixed(2).padStart(5, '0');
+  return min + ':' + sec;
+}
+
+/* ── state ── */
+let solves = [], cur = null;
+let timerStart = null, timerVal = 0, raf = null;
+let state = 'idle'; // idle | ready | running | done
+let spaceHeld = false;
+
+/* ── timer ── */
+function setState(s) {
+  state = s;
+  const el = document.getElementById('timer');
+  const hint = document.getElementById('timer-hint');
+  el.className = 'timer ' + s;
+  if (s === 'idle')    hint.textContent = 'hold space to ready · release to start';
+  if (s === 'ready')   hint.textContent = 'release space to start';
+  if (s === 'running') hint.textContent = 'type your answer and press Enter or Submit';
+  if (s === 'done')    hint.textContent = 'hold space for next question';
+}
+
+function startTimer() {
+  timerStart = performance.now();
+  raf = requestAnimationFrame(tick);
+}
+
+function tick() {
+  timerVal = performance.now() - timerStart;
+  document.getElementById('timer').textContent = fmtTime(timerVal);
+  raf = requestAnimationFrame(tick);
+}
+
+function stopTimer() {
+  cancelAnimationFrame(raf);
+  raf = null;
+  timerVal = performance.now() - timerStart;
+  document.getElementById('timer').textContent = fmtTime(timerVal);
+}
+
+/* ── questions ── */
+function newQuestion() {
+  cur = rndDate();
+  document.getElementById('date-display').innerHTML =
+    MONTHS[cur.m - 1] + ' ' + ord(cur.d) + ', <span class="year">' + cur.y + '</span>';
+  const inp = document.getElementById('ans-input');
+  inp.value = '';
+  inp.disabled = false;
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('feedback').className = 'feedback';
+  timerVal = 0;
+  document.getElementById('timer').textContent = '0.00';
+  setState('idle');
+}
+
+function submitAnswer() {
+  if (state !== 'running' && state !== 'done') return;
+  if (state === 'running') stopTimer();
+  const raw = document.getElementById('ans-input').value.trim();
+  if (!raw) return;
+
+  const match   = DAYS.find(d => d.toLowerCase() === raw.toLowerCase());
+  const correct = zeller(cur.y, cur.m, cur.d);
+  const isDNF   = !match || match !== correct;
+
+  const solve = { ms: timerVal, correct, guess: match || raw, dnf: isDNF, id: Date.now() };
+  solves.unshift(solve);
+
+  document.getElementById('ans-input').disabled = true;
+
+  const fb = document.getElementById('feedback');
+  if (!isDNF) {
+    fb.textContent = 'Correct! ' + MONTHS[cur.m-1] + ' ' + ord(cur.d) + ', ' + cur.y + ' was a ' + correct + '.';
+    fb.className = 'feedback correct';
+  } else {
+    fb.textContent = 'DNF — correct answer: ' + correct + (match ? ' (you said ' + match + ')' : ' (unrecognized)');
+    fb.className = 'feedback wrong';
+  }
+
+  setState('done');
+  renderSolves();
+  updateStats();
+}
+
+/* ── averages ── */
+function aoN(n) {
+  if (solves.length < n) return null;
+  const slice = solves.slice(0, n);
+  const times = slice.map(s => s.dnf ? Infinity : s.ms).sort((a, b) => a - b);
+  const trimmed = times.slice(1, n - 1);
+  if (trimmed.some(t => t === Infinity)) return 'DNF';
+  return fmtTime(trimmed.reduce((a, b) => a + b, 0) / trimmed.length);
+}
+
+function updateStats() {
+  const valid = solves.filter(s => !s.dnf);
+  document.getElementById('st-count').textContent = solves.length;
+
+  if (valid.length > 0) {
+    const best = Math.min(...valid.map(s => s.ms));
+    const mean = valid.reduce((a, s) => a + s.ms, 0) / valid.length;
+    setStatEl('st-best', fmtTime(best), false);
+    setStatEl('st-mean', fmtTime(mean), false);
+  } else {
+    setStatEl('st-best', '—', false);
+    setStatEl('st-mean', '—', false);
+  }
+
+  const a5  = aoN(5);
+  const a12 = aoN(12);
+  setStatEl('st-ao5',  a5  || '—', a5  === 'DNF');
+  setStatEl('st-ao12', a12 || '—', a12 === 'DNF');
+}
+
+function setStatEl(id, val, isDNF) {
+  const el = document.getElementById(id);
+  el.textContent = val;
+  el.className = 'stat-val' + (isDNF ? ' dnf' : '');
+}
+
+/* ── render solves ── */
+function renderSolves() {
+  const list = document.getElementById('solves-list');
+  list.innerHTML = '';
+  solves.forEach((s, i) => {
+    const row = document.createElement('div');
+    row.className = 'solve-row';
+    row.innerHTML =
+      `<span class="s-idx">${solves.length - i}</span>` +
+      `<span class="s-time${s.dnf ? ' dnf' : ''}">${s.dnf ? 'DNF' : fmtTime(s.ms)}</span>` +
+      `<span class="s-day">${s.correct}</span>` +
+      `<span class="s-mark ${s.dnf ? 'bad' : 'ok'}">${s.dnf ? '✗' : '✓'}</span>` +
+      `<button class="s-del" data-id="${s.id}">×</button>`;
+    list.appendChild(row);
+  });
+
+  list.querySelectorAll('.s-del').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.id, 10);
+      solves = solves.filter(s => s.id !== id);
+      renderSolves();
+      updateStats();
+    });
+  });
+}
+
+function clearAll() {
+  if (solves.length === 0) return;
+  solves = [];
+  renderSolves();
+  updateStats();
+}
+
+/* ── day chips ── */
+const chipsEl = document.getElementById('chips');
+DAYS.forEach(d => {
+  const c = document.createElement('div');
+  c.className = 'chip';
+  c.textContent = d;
+  c.addEventListener('click', () => {
+    document.getElementById('ans-input').value = d;
+    document.getElementById('ans-input').focus();
+  });
+  chipsEl.appendChild(c);
+});
+
+/* ── spacebar timer ── */
+document.addEventListener('keydown', e => {
+  if (document.getElementById('ans-input') === document.activeElement) return;
+  if (e.code === 'Space' && !spaceHeld) {
+    e.preventDefault();
+    spaceHeld = true;
+    if (state === 'idle' || state === 'done') setState('ready');
+  }
+});
+
+document.addEventListener('keyup', e => {
+  if (e.code === 'Space') {
+    spaceHeld = false;
+    if (state === 'ready') {
+      setState('running');
+      startTimer();
+      document.getElementById('ans-input').focus();
+    } else if (state === 'done') {
+      newQuestion();
+    }
+  }
+});
+
+document.getElementById('ans-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') submitAnswer();
+});
+
+/* ── init ── */
+newQuestion();
+</script>
+</body>
+</html>
