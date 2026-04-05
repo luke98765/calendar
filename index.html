@@ -422,6 +422,19 @@ let timerStart=null,timerVal=0,raf=null;
 let state='idle',spaceHeld=false;
 let totalAttempts=0,totalCorrect=0;
 
+function saveSession(){
+  try{ localStorage.setItem('calTimer',JSON.stringify({solves,totalAttempts,totalCorrect})); }catch(e){}
+}
+function loadSession(){
+  try{
+    const raw=localStorage.getItem('calTimer');
+    if(!raw) return;
+    const d=JSON.parse(raw);
+    solves=d.solves||[]; totalAttempts=d.totalAttempts||0; totalCorrect=d.totalCorrect||0;
+    renderSolves(); updateStats(); updateAccuracy();
+  }catch(e){}
+}
+
 function setState(s) {
   state=s;
   const el=document.getElementById('timer');
@@ -493,6 +506,7 @@ function submitAnswer() {
   renderSolves();
   updateStats();
   updateAccuracy();
+  saveSession();
   setTimeout(()=>newQuestion(), isDNF?1800:1200);
 }
 
@@ -542,7 +556,7 @@ function renderSolves(){
       const removed=solves.find(s=>s.id===id);
       if(removed){ totalAttempts--; if(!removed.dnf) totalCorrect--; }
       solves=solves.filter(s=>s.id!==id);
-      renderSolves(); updateStats(); updateAccuracy();
+      renderSolves(); updateStats(); updateAccuracy(); saveSession();
     });
   });
 }
@@ -550,7 +564,7 @@ function renderSolves(){
 function clearAll(){
   if(!solves.length) return;
   solves=[]; totalAttempts=0; totalCorrect=0;
-  renderSolves(); updateStats(); updateAccuracy();
+  renderSolves(); updateStats(); updateAccuracy(); saveSession();
 }
 
 // chips
@@ -572,6 +586,7 @@ document.addEventListener('keyup',e=>{
 });
 document.getElementById('ans-input').addEventListener('keydown',e=>{ if(e.key==='Enter') submitAnswer(); });
 
+loadSession();
 newQuestion();
 </script>
 </body>
