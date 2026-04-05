@@ -388,12 +388,13 @@ function submitAnswer() {
   if (!isDNF) {
     fb.textContent = 'Correct! ' + MONTHS[cur.m-1] + ' ' + ord(cur.d) + ', ' + cur.y + ' was a ' + correct + '.';
     fb.className = 'feedback correct';
+    setState('done');
   } else {
     fb.textContent = 'DNF — correct answer: ' + correct + (match ? ' (you said ' + match + ')' : ' (unrecognized)');
     fb.className = 'feedback wrong';
+    setTimeout(() => newQuestion(), 1800);
   }
 
-  setState('done');
   renderSolves();
   updateStats();
 }
