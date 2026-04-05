@@ -10,27 +10,30 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg:      #fafaf7;
-    --bg2:     #ffffff;
-    --border:  rgba(0,0,0,0.10);
-    --border2: rgba(0,0,0,0.18);
-    --text:    #111;
-    --text2:   #555;
-    --text3:   #aaa;
-    --green:   #16a34a;
-    --green-bg:#dcfce7;
-    --red:     #dc2626;
-    --red-bg:  #fee2e2;
-    --blue:    #2563eb;
-    --purple:  #7c3aed;
-    --orange:  #ea580c;
-    --teal:    #0d9488;
-    --radius:  12px;
-    --radius-sm: 7px;
+    --bg:       #f0f4ff;
+    --bg2:      #ffffff;
+    --border:   rgba(0,0,0,0.09);
+    --border2:  rgba(0,0,0,0.17);
+    --text:     #111;
+    --text2:    #555;
+    --text3:    #aaa;
+    --green:    #16a34a;
+    --green-bg: #dcfce7;
+    --red:      #dc2626;
+    --red-bg:   #fee2e2;
+    --blue:     #2563eb;
+    --purple:   #7c3aed;
+    --orange:   #ea580c;
+    --teal:     #0d9488;
+    --radius:   12px;
+    --radius-sm:7px;
   }
 
+  /* ── Calendar background ── */
   body {
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='280'%3E%3Crect width='320' height='280' fill='none'/%3E%3C!-- outer card --%3E%3Crect x='18' y='18' width='284' height='244' rx='10' fill='%23ffffff' stroke='%232563eb' stroke-width='1.5' opacity='0.18'/%3E%3C!-- header bar --%3E%3Crect x='18' y='18' width='284' height='38' rx='10' fill='%232563eb' opacity='0.13'/%3E%3Crect x='18' y='42' width='284' height='14' fill='%232563eb' opacity='0.08'/%3E%3C!-- month label --%3E%3Ctext x='160' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='13' fill='%232563eb' opacity='0.35' font-weight='bold'%3EJULY%3C/text%3E%3C!-- day-of-week headers --%3E%3Ctext x='39' y='73' text-anchor='middle' font-family='monospace' font-size='9' fill='%237c3aed' opacity='0.45'%3ESun%3C/text%3E%3Ctext x='79' y='73' text-anchor='middle' font-family='monospace' font-size='9' fill='%232563eb' opacity='0.35'%3EMon%3C/text%3E%3Ctext x='119' y='73' text-anchor='middle' font-family='monospace' font-size='9' fill='%232563eb' opacity='0.35'%3ETue%3C/text%3E%3Ctext x='159' y='73' text-anchor='middle' font-family='monospace' font-size='9' fill='%232563eb' opacity='0.35'%3EWed%3C/text%3E%3Ctext x='199' y='73' text-anchor='middle' font-family='monospace' font-size='9' fill='%232563eb' opacity='0.35'%3EThu%3C/text%3E%3Ctext x='239' y='73' text-anchor='middle' font-family='monospace' font-size='9' fill='%232563eb' opacity='0.35'%3EFri%3C/text%3E%3Ctext x='279' y='73' text-anchor='middle' font-family='monospace' font-size='9' fill='%237c3aed' opacity='0.45'%3ESat%3C/text%3E%3C!-- grid lines --%3E%3Cline x1='18' y1='78' x2='302' y2='78' stroke='%232563eb' stroke-width='0.5' opacity='0.12'/%3E%3Cline x1='18' y1='116' x2='302' y2='116' stroke='%232563eb' stroke-width='0.5' opacity='0.10'/%3E%3Cline x1='18' y1='154' x2='302' y2='154' stroke='%232563eb' stroke-width='0.5' opacity='0.10'/%3E%3Cline x1='18' y1='192' x2='302' y2='192' stroke='%232563eb' stroke-width='0.5' opacity='0.10'/%3E%3Cline x1='18' y1='230' x2='302' y2='230' stroke='%232563eb' stroke-width='0.5' opacity='0.10'/%3E%3Cline x1='59' y1='56' x2='59' y2='262' stroke='%232563eb' stroke-width='0.5' opacity='0.08'/%3E%3Cline x1='99' y1='56' x2='99' y2='262' stroke='%232563eb' stroke-width='0.5' opacity='0.08'/%3E%3Cline x1='139' y1='56' x2='139' y2='262' stroke='%232563eb' stroke-width='0.5' opacity='0.08'/%3E%3Cline x1='179' y1='56' x2='179' y2='262' stroke='%232563eb' stroke-width='0.5' opacity='0.08'/%3E%3Cline x1='219' y1='56' x2='219' y2='262' stroke='%232563eb' stroke-width='0.5' opacity='0.08'/%3E%3Cline x1='259' y1='56' x2='259' y2='262' stroke='%232563eb' stroke-width='0.5' opacity='0.08'/%3E%3C!-- day numbers row 1 --%3E%3Ctext x='199' y='100' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E1%3C/text%3E%3Ctext x='239' y='100' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E2%3C/text%3E%3Ctext x='279' y='100' text-anchor='middle' font-family='monospace' font-size='11' fill='%237c3aed' opacity='0.18'%3E3%3C/text%3E%3C!-- row 2 --%3E%3Ctext x='39' y='138' text-anchor='middle' font-family='monospace' font-size='11' fill='%237c3aed' opacity='0.18'%3E4%3C/text%3E%3Ctext x='79' y='138' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E5%3C/text%3E%3Ctext x='119' y='138' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E6%3C/text%3E%3Ctext x='159' y='138' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E7%3C/text%3E%3Ctext x='199' y='138' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E8%3C/text%3E%3Ctext x='239' y='138' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E9%3C/text%3E%3Ctext x='279' y='138' text-anchor='middle' font-family='monospace' font-size='11' fill='%237c3aed' opacity='0.18'%3E10%3C/text%3E%3C!-- highlighted circle --%3E%3Ccircle cx='159' cy='172' r='13' fill='%232563eb' opacity='0.12'/%3E%3Ctext x='159' y='176' text-anchor='middle' font-family='monospace' font-size='11' fill='%232563eb' opacity='0.5' font-weight='bold'%3E14%3C/text%3E%3C!-- row 3 other numbers --%3E%3Ctext x='39' y='176' text-anchor='middle' font-family='monospace' font-size='11' fill='%237c3aed' opacity='0.18'%3E11%3C/text%3E%3Ctext x='79' y='176' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E12%3C/text%3E%3Ctext x='119' y='176' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E13%3C/text%3E%3Ctext x='199' y='176' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E15%3C/text%3E%3Ctext x='239' y='176' text-anchor='middle' font-family='monospace' font-size='11' fill='%23111' opacity='0.12'%3E16%3C/text%3E%3Ctext x='279' y='176' text-anchor='middle' font-family='monospace' font-size='11' fill='%237c3aed' opacity='0.18'%3E17%3C/text%3E%3C!-- binder rings --%3E%3Ccircle cx='100' cy='14' r='7' fill='none' stroke='%232563eb' stroke-width='2' opacity='0.2'/%3E%3Ccircle cx='160' cy='14' r='7' fill='none' stroke='%232563eb' stroke-width='2' opacity='0.2'/%3E%3Ccircle cx='220' cy='14' r='7' fill='none' stroke='%232563eb' stroke-width='2' opacity='0.2'/%3E%3C/svg%3E");
+    background-size: 320px 280px;
     color: var(--text);
     font-family: 'IBM Plex Mono', monospace;
     min-height: 100vh;
@@ -44,7 +47,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
   }
   .header-dot { width: 10px; height: 10px; border-radius: 50%; }
   h1 {
@@ -55,14 +58,24 @@
     letter-spacing: 0.02em;
   }
 
-  .container { width: 100%; max-width: 680px; }
+  .container {
+    width: 100%;
+    max-width: 680px;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 18px;
+    border: 1.5px solid rgba(37,99,235,0.13);
+    padding: 1.5rem 1.5rem 1.75rem;
+  }
 
+  /* ── Date card ── */
   .date-card {
     background: var(--blue);
     border-radius: var(--radius);
-    padding: 1.5rem 1.75rem;
+    padding: 1.4rem 1.75rem;
     text-align: center;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
     position: relative;
     overflow: hidden;
   }
@@ -87,7 +100,7 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.6);
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.5rem;
   }
   .date-display {
     font-family: 'Playfair Display', serif;
@@ -104,7 +117,50 @@
     color: rgba(255,255,255,0.75);
   }
 
-  .timer-section { text-align: center; margin: 1rem 0 1.1rem; }
+  /* ── % correct bar ── */
+  .accuracy-wrap {
+    margin-bottom: 1rem;
+  }
+  .accuracy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+  .accuracy-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+  .accuracy-pct {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    transition: color 0.3s;
+  }
+  .accuracy-track {
+    height: 8px;
+    background: rgba(0,0,0,0.07);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .accuracy-fill {
+    height: 100%;
+    border-radius: 99px;
+    width: 0%;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1), background 0.4s;
+    background: var(--green);
+  }
+  .tally {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  /* ── Timer ── */
+  .timer-section { text-align: center; margin: 0.75rem 0 1rem; }
   .timer {
     font-size: 5.5rem;
     font-weight: 300;
@@ -118,16 +174,16 @@
   .timer.ready   { color: var(--teal); }
   .timer.running { color: var(--text); }
   .timer.done    { color: var(--text2); }
-
   .timer-hint {
     font-size: 11px;
     color: var(--text3);
-    margin-top: 0.5rem;
+    margin-top: 0.45rem;
     min-height: 16px;
     letter-spacing: 0.04em;
   }
 
-  .input-row { display: flex; gap: 8px; margin-bottom: 0.75rem; }
+  /* ── Input ── */
+  .input-row { display: flex; gap: 8px; margin-bottom: 0.7rem; }
   .input-row input {
     flex: 1;
     background: var(--bg2);
@@ -150,7 +206,7 @@
     background: var(--text);
     border: none;
     border-radius: var(--radius-sm);
-    color: var(--bg);
+    color: var(--bg2);
     font-family: 'IBM Plex Mono', monospace;
     font-size: 13px;
     font-weight: 500;
@@ -164,13 +220,14 @@
   .btn.danger { background: var(--red); color: #fff; }
   .btn-full   { width: 100%; margin-top: 0.6rem; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 0.9rem; }
+  /* ── Chips ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 0.8rem; }
   .chip {
     font-size: 11px;
     padding: 4px 12px;
     border-radius: 20px;
     border: 1.5px solid var(--border);
-    background: var(--bg2);
+    background: rgba(255,255,255,0.7);
     color: var(--text2);
     cursor: pointer;
     font-family: 'IBM Plex Mono', monospace;
@@ -178,11 +235,12 @@
   }
   .chip:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
 
+  /* ── Feedback ── */
   .feedback {
     text-align: center;
     font-size: 13px;
     min-height: 22px;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1rem;
     padding: 0.4rem 0.75rem;
     border-radius: var(--radius-sm);
     font-weight: 500;
@@ -190,9 +248,10 @@
   .feedback.correct { background: var(--green-bg); color: var(--green); }
   .feedback.wrong   { background: var(--red-bg);   color: var(--red);   }
 
+  /* ── Bottom panels ── */
   .bottom { display: grid; grid-template-columns: 1fr 1.7fr; gap: 12px; }
 
-  @media (max-width: 480px) {
+  @media (max-width: 520px) {
     .bottom { grid-template-columns: 1fr; }
     .timer  { font-size: 4rem; }
     .date-display { font-size: 1.75rem; }
@@ -200,7 +259,7 @@
   }
 
   .panel {
-    background: var(--bg2);
+    background: rgba(255,255,255,0.75);
     border: 1.5px solid var(--border);
     border-radius: var(--radius);
     padding: 1rem 1.125rem;
@@ -212,7 +271,6 @@
     color: var(--text3);
     margin-bottom: 0.85rem;
   }
-
   .stat-row {
     display: flex;
     justify-content: space-between;
@@ -281,6 +339,18 @@
     <div class="date-display" id="date-display">—</div>
   </div>
 
+  <!-- % correct bar -->
+  <div class="accuracy-wrap">
+    <div class="accuracy-header">
+      <span class="accuracy-label">accuracy</span>
+      <span class="accuracy-pct" id="acc-pct">—</span>
+    </div>
+    <div class="accuracy-track">
+      <div class="accuracy-fill" id="acc-fill"></div>
+    </div>
+    <div class="tally" id="acc-tally"></div>
+  </div>
+
   <div class="timer-section">
     <div class="timer" id="timer">0.00</div>
     <div class="timer-hint" id="timer-hint">hold space to ready · release to start</div>
@@ -317,218 +387,190 @@
 const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
-function dim(m, y) { return [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; }
+function isLeap(y) { return (y%4===0&&y%100!==0)||(y%400===0); }
+function dim(m,y)  { return [31,isLeap(y)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]; }
 
 function rndDate() {
-  const y = Math.floor(Math.random() * 701) + 1700;
-  const m = Math.floor(Math.random() * 12) + 1;
-  const d = Math.floor(Math.random() * dim(m, y)) + 1;
-  return { y, m, d };
+  const y=Math.floor(Math.random()*701)+1700;
+  const m=Math.floor(Math.random()*12)+1;
+  const d=Math.floor(Math.random()*dim(m,y))+1;
+  return {y,m,d};
 }
 
-function zeller(y, m, d) {
-  let mo = m, yr = y;
-  if (mo < 3) { mo += 12; yr--; }
-  const k = yr % 100, j = Math.floor(yr / 100);
-  const h = ((d + Math.floor(13 * (mo + 1) / 5) + k + Math.floor(k / 4) + Math.floor(j / 4) - 2 * j) % 7 + 7) % 7;
-  return DAYS[[6, 0, 1, 2, 3, 4, 5][h]];
+function zeller(y,m,d) {
+  let mo=m,yr=y;
+  if(mo<3){mo+=12;yr--;}
+  const k=yr%100,j=Math.floor(yr/100);
+  const h=((d+Math.floor(13*(mo+1)/5)+k+Math.floor(k/4)+Math.floor(j/4)-2*j)%7+7)%7;
+  return DAYS[[6,0,1,2,3,4,5][h]];
 }
 
 function ord(n) {
-  if (n >= 11 && n <= 13) return n + 'th';
-  return n + (['th','st','nd','rd'][n % 10] || 'th');
+  if(n>=11&&n<=13) return n+'th';
+  return n+(['th','st','nd','rd'][n%10]||'th');
 }
 
 function fmtTime(ms) {
-  const t = ms / 1000;
-  if (ms < 60000) return t.toFixed(2);
-  const min = Math.floor(t / 60);
-  const sec = (t % 60).toFixed(2).padStart(5, '0');
-  return min + ':' + sec;
+  const t=ms/1000;
+  if(ms<60000) return t.toFixed(2);
+  const min=Math.floor(t/60),sec=(t%60).toFixed(2).padStart(5,'0');
+  return min+':'+sec;
 }
 
-let solves = [], cur = null;
-let timerStart = null, timerVal = 0, raf = null;
-let state = 'idle';
-let spaceHeld = false;
+let solves=[],cur=null;
+let timerStart=null,timerVal=0,raf=null;
+let state='idle',spaceHeld=false;
+let totalAttempts=0,totalCorrect=0;
 
 function setState(s) {
-  state = s;
-  const el   = document.getElementById('timer');
-  const hint = document.getElementById('timer-hint');
-  el.className = 'timer ' + s;
-  if (s === 'idle')    hint.textContent = 'hold space to ready · release to start';
-  if (s === 'ready')   hint.textContent = 'release space to start';
-  if (s === 'running') hint.textContent = 'type your answer and press Enter or Submit';
-  if (s === 'done')    hint.textContent = '';
+  state=s;
+  const el=document.getElementById('timer');
+  const hint=document.getElementById('timer-hint');
+  el.className='timer '+s;
+  if(s==='idle')    hint.textContent='hold space to ready · release to start';
+  if(s==='ready')   hint.textContent='release space to start';
+  if(s==='running') hint.textContent='type your answer and press Enter or Submit';
+  if(s==='done')    hint.textContent='';
 }
 
-function startTimer() {
-  timerStart = performance.now();
-  raf = requestAnimationFrame(tick);
-}
-
-function tick() {
-  timerVal = performance.now() - timerStart;
-  document.getElementById('timer').textContent = fmtTime(timerVal);
-  raf = requestAnimationFrame(tick);
-}
-
-function stopTimer() {
-  cancelAnimationFrame(raf);
-  raf = null;
-  timerVal = performance.now() - timerStart;
-  document.getElementById('timer').textContent = fmtTime(timerVal);
-}
+function startTimer() { timerStart=performance.now(); raf=requestAnimationFrame(tick); }
+function tick() { timerVal=performance.now()-timerStart; document.getElementById('timer').textContent=fmtTime(timerVal); raf=requestAnimationFrame(tick); }
+function stopTimer() { cancelAnimationFrame(raf); raf=null; timerVal=performance.now()-timerStart; document.getElementById('timer').textContent=fmtTime(timerVal); }
 
 function newQuestion() {
-  cur = rndDate();
-  document.getElementById('date-display').innerHTML =
-    MONTHS[cur.m - 1] + ' ' + ord(cur.d) + ', <span class="year">' + cur.y + '</span>';
-  const inp = document.getElementById('ans-input');
-  inp.value = '';
-  inp.disabled = false;
-  document.getElementById('feedback').textContent = '';
-  document.getElementById('feedback').className = 'feedback';
-  timerVal = 0;
-  document.getElementById('timer').textContent = '0.00';
+  cur=rndDate();
+  document.getElementById('date-display').innerHTML=
+    MONTHS[cur.m-1]+' '+ord(cur.d)+', <span class="year">'+cur.y+'</span>';
+  const inp=document.getElementById('ans-input');
+  inp.value=''; inp.disabled=false;
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').className='feedback';
+  timerVal=0;
+  document.getElementById('timer').textContent='0.00';
   setState('idle');
 }
 
+function updateAccuracy() {
+  const fill=document.getElementById('acc-fill');
+  const pctEl=document.getElementById('acc-pct');
+  const tally=document.getElementById('acc-tally');
+  if(totalAttempts===0){ pctEl.textContent='—'; fill.style.width='0%'; tally.textContent=''; return; }
+  const pct=Math.round(totalCorrect/totalAttempts*100);
+  pctEl.textContent=pct+'%';
+  pctEl.style.color=pct>=80?'#16a34a':pct>=60?'#ea580c':'#dc2626';
+  fill.style.width=pct+'%';
+  fill.style.background=pct>=80?'#16a34a':pct>=60?'#ea580c':'#dc2626';
+  tally.textContent=totalCorrect+' correct / '+totalAttempts+' attempted';
+}
+
 function submitAnswer() {
-  if (state !== 'running' && state !== 'done') return;
-  if (state === 'running') stopTimer();
-  const raw = document.getElementById('ans-input').value.trim();
-  if (!raw) return;
+  if(state!=='running'&&state!=='done') return;
+  if(state==='running') stopTimer();
+  const raw=document.getElementById('ans-input').value.trim();
+  if(!raw) return;
 
-  const match   = DAYS.find(d => d.toLowerCase() === raw.toLowerCase());
-  const correct = zeller(cur.y, cur.m, cur.d);
-  const isDNF   = !match || match !== correct;
+  const match=DAYS.find(d=>d.toLowerCase()===raw.toLowerCase());
+  const correct=zeller(cur.y,cur.m,cur.d);
+  const isDNF=!match||match!==correct;
 
-  const solve = { ms: timerVal, correct, guess: match || raw, dnf: isDNF, id: Date.now() };
+  totalAttempts++;
+  if(!isDNF) totalCorrect++;
+
+  const solve={ms:timerVal,correct,guess:match||raw,dnf:isDNF,id:Date.now()};
   solves.unshift(solve);
-  document.getElementById('ans-input').disabled = true;
+  document.getElementById('ans-input').disabled=true;
 
-  const fb = document.getElementById('feedback');
-  if (!isDNF) {
-    fb.textContent = 'Correct! ' + MONTHS[cur.m-1] + ' ' + ord(cur.d) + ', ' + cur.y + ' was a ' + correct + '.';
-    fb.className = 'feedback correct';
+  const fb=document.getElementById('feedback');
+  if(!isDNF){
+    fb.textContent='Correct! '+MONTHS[cur.m-1]+' '+ord(cur.d)+', '+cur.y+' was a '+correct+'.';
+    fb.className='feedback correct';
   } else {
-    fb.textContent = 'DNF — the answer was ' + correct + (match ? ' (you said ' + match + ')' : ' (unrecognized)');
-    fb.className = 'feedback wrong';
+    fb.textContent='DNF — the answer was '+correct+(match?' (you said '+match+')':' (unrecognized)');
+    fb.className='feedback wrong';
   }
 
   setState('done');
   renderSolves();
   updateStats();
-
-  // auto-advance for both correct and wrong
-  setTimeout(() => newQuestion(), isDNF ? 1800 : 1200);
+  updateAccuracy();
+  setTimeout(()=>newQuestion(), isDNF?1800:1200);
 }
 
 function aoN(n) {
-  if (solves.length < n) return null;
-  const times = solves.slice(0, n).map(s => s.dnf ? Infinity : s.ms).sort((a, b) => a - b);
-  const trimmed = times.slice(1, n - 1);
-  if (trimmed.some(t => t === Infinity)) return 'DNF';
-  return fmtTime(trimmed.reduce((a, b) => a + b, 0) / trimmed.length);
+  if(solves.length<n) return null;
+  const times=solves.slice(0,n).map(s=>s.dnf?Infinity:s.ms).sort((a,b)=>a-b);
+  const trimmed=times.slice(1,n-1);
+  if(trimmed.some(t=>t===Infinity)) return 'DNF';
+  return fmtTime(trimmed.reduce((a,b)=>a+b,0)/trimmed.length);
 }
 
 function updateStats() {
-  const valid = solves.filter(s => !s.dnf);
-  document.getElementById('st-count').textContent = solves.length;
-
-  if (valid.length > 0) {
-    const best = Math.min(...valid.map(s => s.ms));
-    const mean = valid.reduce((a, s) => a + s.ms, 0) / valid.length;
-    setStatEl('st-best', fmtTime(best), false);
-    setStatEl('st-mean', fmtTime(mean), false);
-  } else {
-    setStatEl('st-best', '—', false);
-    setStatEl('st-mean', '—', false);
-  }
-
-  const a5  = aoN(5);
-  const a12 = aoN(12);
-  setStatEl('st-ao5',  a5  || '—', a5  === 'DNF');
-  setStatEl('st-ao12', a12 || '—', a12 === 'DNF');
+  const valid=solves.filter(s=>!s.dnf);
+  document.getElementById('st-count').textContent=solves.length;
+  if(valid.length>0){
+    setStatEl('st-best',fmtTime(Math.min(...valid.map(s=>s.ms))),false);
+    setStatEl('st-mean',fmtTime(valid.reduce((a,s)=>a+s.ms,0)/valid.length),false);
+  } else { setStatEl('st-best','—',false); setStatEl('st-mean','—',false); }
+  const a5=aoN(5),a12=aoN(12);
+  setStatEl('st-ao5', a5 ||'—',a5 ==='DNF');
+  setStatEl('st-ao12',a12||'—',a12==='DNF');
 }
 
-function setStatEl(id, val, isDNF) {
-  const el = document.getElementById(id);
-  el.textContent = val;
-  if (isDNF) el.classList.add('dnf');
-  else el.classList.remove('dnf');
+function setStatEl(id,val,isDNF){
+  const el=document.getElementById(id);
+  el.textContent=val;
+  isDNF?el.classList.add('dnf'):el.classList.remove('dnf');
 }
 
-function renderSolves() {
-  const list = document.getElementById('solves-list');
-  list.innerHTML = '';
-  solves.forEach((s, i) => {
-    const row = document.createElement('div');
-    row.className = 'solve-row';
-    row.innerHTML =
-      `<span class="s-idx">${solves.length - i}</span>` +
-      `<span class="s-time${s.dnf ? ' dnf' : ''}">${s.dnf ? 'DNF' : fmtTime(s.ms)}</span>` +
-      `<span class="s-day">${s.correct}</span>` +
-      `<span class="s-mark ${s.dnf ? 'bad' : 'ok'}">${s.dnf ? '✗' : '✓'}</span>` +
+function renderSolves(){
+  const list=document.getElementById('solves-list');
+  list.innerHTML='';
+  solves.forEach((s,i)=>{
+    const row=document.createElement('div');
+    row.className='solve-row';
+    row.innerHTML=
+      `<span class="s-idx">${solves.length-i}</span>`+
+      `<span class="s-time${s.dnf?' dnf':''}">${s.dnf?'DNF':fmtTime(s.ms)}</span>`+
+      `<span class="s-day">${s.correct}</span>`+
+      `<span class="s-mark ${s.dnf?'bad':'ok'}">${s.dnf?'✗':'✓'}</span>`+
       `<button class="s-del" data-id="${s.id}">×</button>`;
     list.appendChild(row);
   });
-
-  list.querySelectorAll('.s-del').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = parseInt(btn.dataset.id, 10);
-      solves = solves.filter(s => s.id !== id);
-      renderSolves();
-      updateStats();
+  list.querySelectorAll('.s-del').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=parseInt(btn.dataset.id,10);
+      const removed=solves.find(s=>s.id===id);
+      if(removed){ totalAttempts--; if(!removed.dnf) totalCorrect--; }
+      solves=solves.filter(s=>s.id!==id);
+      renderSolves(); updateStats(); updateAccuracy();
     });
   });
 }
 
-function clearAll() {
-  if (solves.length === 0) return;
-  solves = [];
-  renderSolves();
-  updateStats();
+function clearAll(){
+  if(!solves.length) return;
+  solves=[]; totalAttempts=0; totalCorrect=0;
+  renderSolves(); updateStats(); updateAccuracy();
 }
 
-const chipsEl = document.getElementById('chips');
-DAYS.forEach(d => {
-  const c = document.createElement('div');
-  c.className = 'chip';
-  c.textContent = d;
-  c.addEventListener('click', () => {
-    document.getElementById('ans-input').value = d;
-    document.getElementById('ans-input').focus();
-  });
+// chips
+const chipsEl=document.getElementById('chips');
+DAYS.forEach(d=>{
+  const c=document.createElement('div');
+  c.className='chip'; c.textContent=d;
+  c.addEventListener('click',()=>{ document.getElementById('ans-input').value=d; document.getElementById('ans-input').focus(); });
   chipsEl.appendChild(c);
 });
 
-document.addEventListener('keydown', e => {
-  if (document.getElementById('ans-input') === document.activeElement) return;
-  if (e.code === 'Space' && !spaceHeld) {
-    e.preventDefault();
-    spaceHeld = true;
-    if (state === 'idle') setState('ready');
-  }
+// spacebar
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('ans-input')===document.activeElement) return;
+  if(e.code==='Space'&&!spaceHeld){ e.preventDefault(); spaceHeld=true; if(state==='idle') setState('ready'); }
 });
-
-document.addEventListener('keyup', e => {
-  if (e.code === 'Space') {
-    spaceHeld = false;
-    if (state === 'ready') {
-      setState('running');
-      startTimer();
-      document.getElementById('ans-input').focus();
-    }
-  }
+document.addEventListener('keyup',e=>{
+  if(e.code==='Space'){ spaceHeld=false; if(state==='ready'){ setState('running'); startTimer(); document.getElementById('ans-input').focus(); } }
 });
-
-document.getElementById('ans-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') submitAnswer();
-});
+document.getElementById('ans-input').addEventListener('keydown',e=>{ if(e.key==='Enter') submitAnswer(); });
 
 newQuestion();
 </script>
